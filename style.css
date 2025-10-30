@@ -1,0 +1,164 @@
+/* Root & Reset */
+:root {
+  --bg: #0f1220;
+  --bg-soft: #171a2b;
+  --text: #e8ecf1;
+  --muted: #a9b0bd;
+  --primary: #6ea8fe;
+  --accent: #ff6b6b;
+  --hand-hour: #e8ecf1;
+  --hand-minute: #6ea8fe;
+  --hand-second: #ff6b6b;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 70% -10%, #1e2240, var(--bg));
+}
+
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  align-items: start;
+  justify-items: center;
+  padding: 32px 16px 24px;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.clocks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  width: min(100%, 860px);
+  justify-items: center;
+}
+
+@media (min-width: 760px) {
+  .clocks { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+
+/* Analog Clock */
+.analog-clock .dial {
+  position: relative;
+  width: clamp(240px, 38vw, 380px);
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 45%, #232845, #14182d 60%);
+  border-radius: 50%;
+  border: 10px solid #0b0e1d;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.04), var(--shadow);
+}
+
+.center-pin {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 14px; height: 14px;
+  background: var(--primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(110,168,254,0.7);
+}
+
+.hand {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(0deg);
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.hand.hour {
+  width: 8px; height: 26%;
+  background: var(--hand-hour);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.hand.minute {
+  width: 6px; height: 36%;
+  background: var(--hand-minute);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.hand.second {
+  width: 3px; height: 44%;
+  background: var(--hand-second);
+  box-shadow: 0 2px 10px rgba(255,107,107,0.5);
+}
+
+.ticks { position: absolute; inset: 0; }
+.tick {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform-origin: 50% calc(100% - 12px);
+  width: 2px; height: 48%;
+}
+.tick::after {
+  content: "";
+  position: absolute;
+  bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: 2px; height: 10px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 2px;
+}
+.tick.major::after { height: 16px; width: 3px; background: var(--text); }
+
+/* Digital */
+.digital {
+  width: clamp(240px, 38vw, 420px);
+  background: linear-gradient(180deg, var(--bg-soft), #0e1226);
+  border: 1px solid #1e2444;
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.time {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(28px, 6vw, 52px);
+  letter-spacing: 1px;
+}
+.date {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer { display: flex; gap: 10px; align-items: center; }
+.btn {
+  background: #1a2040;
+  color: var(--text);
+  border: 1px solid #2a3162;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn[aria-pressed="true"] { outline: 2px solid var(--primary); }
+
+/* Light scheme tweak */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f6fb;
+    --bg-soft: #ffffff;
+    --text: #121420;
+    --muted: #515a6b;
+    --hand-hour: #121420;
+  }
+  body { background: radial-gradient(1200px 800px at 70% -10%, #eef2ff, var(--bg)); }
+  .analog-clock .dial { background: radial-gradient(circle at 50% 45%, #ffffff, #eaf0ff 60%); border-color: #dfe6ff; }
+  .digital { border-color: #e5ebff; background: linear-gradient(180deg, #ffffff, #f4f7ff); }
+}
+
+
+

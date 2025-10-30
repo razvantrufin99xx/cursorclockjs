@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Time Clock - Analog & Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="title">Time Clock</h1>
+
+      <section class="clocks">
+        <div class="analog-clock" aria-label="Analog clock" role="img">
+          <div class="dial">
+            <div class="center-pin"></div>
+            <div class="hand hour" id="hour-hand"></div>
+            <div class="hand minute" id="minute-hand"></div>
+            <div class="hand second" id="second-hand"></div>
+            <div class="ticks" id="ticks"></div>
+          </div>
+        </div>
+
+        <div class="digital" aria-live="polite">
+          <div class="time" id="digital-time">--:--:--</div>
+          <div class="date" id="digital-date">---</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="toggle-format" class="btn" aria-pressed="false" title="Toggle 12/24h format">24h</button>
+        <button id="toggle-seconds" class="btn" aria-pressed="true" title="Toggle seconds visibility">Seconds: On</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
+
